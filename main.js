@@ -17,6 +17,7 @@ const isLowPerf = isMobile || (navigator.hardwareConcurrency <= 4);
 let bgCarGroup, bgCarRenderer, bgCarScene, bgCarCamera;
 let bgScrollY = 0;
 let bgTicking = false;
+let isModalOpen = false; // Flag to pause animations
 
 function initBgCar() {
     const canvas = document.getElementById('bg-car-canvas');
@@ -110,7 +111,7 @@ function initBgCar() {
 
     function bgAnimate(timestamp) {
         requestAnimationFrame(bgAnimate);
-        if (!isBgVisible || document.hidden) return; // SKIP RENDER if not visible or tab inactive
+        if (!isBgVisible || document.hidden || isModalOpen) return; // SKIP RENDER if modal open
         
         if (timestamp - lastBgFrame < bgInterval) return;
         lastBgFrame = timestamp;
@@ -284,7 +285,7 @@ function initParticles() {
 
     function animate(ts) {
         requestAnimationFrame(animate);
-        if (document.hidden) return; // Stop when tab inactive
+        if (document.hidden || isModalOpen) return; // Stop when tab inactive or modal open
         if (ts - lastPFrame < pInterval) return;
         lastPFrame = ts;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -453,10 +454,11 @@ function initVideoSystem() {
     if (!modal || !modalVideo) return;
 
     function openModal(src) {
+        isModalOpen = true; // Pause animations
         const source = modalVideo.querySelector('source');
         if (!source) return;
         source.src = src;
-        modalVideo.load();
+        modalVideo.load(); // Keep load but ensured animations are paused first
         modal.style.display = 'flex';
         // rAF so display:flex is painted before opacity transition kicks in
         requestAnimationFrame(() => modal.classList.add('open'));
@@ -465,6 +467,7 @@ function initVideoSystem() {
     }
 
     function closeModal() {
+        isModalOpen = false; // Resume animations
         modal.classList.remove('open');
         document.body.style.overflow = '';
         modalVideo.pause();
@@ -780,7 +783,7 @@ function initHighwayCanvas() {
     function render(t) {
         if (!running) return;
         raf = requestAnimationFrame(render);
-        if (document.hidden) return; // Stop when tab inactive
+        if (document.hidden || isModalOpen) return; // Stop when tab inactive or modal open
         // cap to ~30fps for performance
         if (t - lastT < 33) return;
         lastT = t;
@@ -1122,7 +1125,7 @@ function initHeroCarCanvas() {
     function render(t) {
         if (!running) return;
         raf = requestAnimationFrame(render);
-        if (document.hidden) return; // Stop when tab inactive
+        if (document.hidden || isModalOpen) return; // Stop when tab inactive or modal open
         if (t - lastT < 40) return; // ~25fps cap for this background canvas
         lastT = t;
 
