@@ -453,47 +453,43 @@ function initVideoSystem() {
     const modalOverlay = modal?.querySelector('.modal-overlay');
     if (!modal || !modalVideo) return;
 
-    async function openModal(src) {
+    function openModal(src) {
         const encodedSrc = encodeURI(src);
         console.log('🎥 Opening video:', encodedSrc);
-        isModalOpen = true; 
-        
-        // Universal cross-browser pattern:
-        // 1. Reset video
+        isModalOpen = true;
+
+        // 1. Show modal FIRST so video element is in the DOM
+        // Force reflow so CSS transition fires on the class change
+        modal.offsetHeight; // eslint-disable-line no-unused-expressions
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        // 2. Set source ONCE — do NOT call load() before setting src,
+        //    and do NOT call load() again after — the browser does it automatically
+        //    when src changes and play() is called.
         modalVideo.pause();
         modalVideo.removeAttribute('src');
-        modalVideo.load();
-        
-        // 2. Set new source
         modalVideo.src = encodedSrc;
-        
-        modal.style.display = 'flex';
-        requestAnimationFrame(() => modal.classList.add('open'));
-        document.body.style.overflow = 'hidden';
-        
-        try {
-            await modalVideo.play();
-            console.log('▶️ Video playing');
-        } catch (err) {
-            console.warn('⚠️ Play failed, retrying after load...', err);
-            modalVideo.load();
-            // Fallback for browsers that block autoplay even after click
-            modalVideo.muted = true;
-            modalVideo.play().then(() => {
-                modalVideo.muted = false;
-            }).catch(e => console.error('❌ Final play attempt failed:', e));
+
+        // 3. Play — on failure, just mute and retry (autoplay policy)
+        const playPromise = modalVideo.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(err => {
+                console.warn('⚠️ Autoplay blocked, retrying muted:', err);
+                modalVideo.muted = true;
+                modalVideo.play()
+                    .then(() => { modalVideo.muted = false; })
+                    .catch(e => console.error('❌ Final play attempt failed:', e));
+            });
         }
     }
 
     function closeModal() {
-        isModalOpen = false; 
+        isModalOpen = false;
         modal.classList.remove('open');
         document.body.style.overflow = '';
         modalVideo.pause();
         modalVideo.src = '';
-        modalVideo.load();
-        // Hide after transition ends
-        setTimeout(() => { modal.style.display = 'none'; }, 450);
     }
 
     modalClose?.addEventListener('click', closeModal);
@@ -836,20 +832,14 @@ function initHighwayCanvas() {
         resizeT = setTimeout(resize, 200);
     });
 
-    // Click to open video
+    // Click to open video — delegate to the central video system
     canvas.parentElement.addEventListener('click', () => {
         const src = canvas.parentElement.dataset.video;
         if (src) {
-            const modal = document.getElementById('video-modal');
-            const modalVideo = document.getElementById('modal-video');
-            if (modal && modalVideo) {
-                const source = modalVideo.querySelector('source');
-                if (source) source.src = src;
-                modalVideo.load();
-                modal.classList.add('open');
-                document.body.style.overflow = 'hidden';
-                modalVideo.play().catch(() => {});
-            }
+            // Dispatch a custom event that initVideoSystem listens to,
+            // or simply trigger the hero-video-trigger click path
+            const heroTrigger = document.getElementById('hero-video-trigger');
+            if (heroTrigger) heroTrigger.click();
         }
     });
 }
