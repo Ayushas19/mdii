@@ -453,26 +453,35 @@ function initVideoSystem() {
     const modalOverlay = modal?.querySelector('.modal-overlay');
     if (!modal || !modalVideo) return;
 
-    function openModal(src) {
-        isModalOpen = true; // Pause animations
-        const source = modalVideo.querySelector('source');
-        if (!source) return;
-        source.src = src;
-        modalVideo.load(); // Keep load but ensured animations are paused first
+    async function openModal(src) {
+        console.log('🎥 Opening video:', src);
+        isModalOpen = true; 
+        
+        // Use direct src on video element for better reliability
+        modalVideo.src = src;
+        
         modal.style.display = 'flex';
         // rAF so display:flex is painted before opacity transition kicks in
         requestAnimationFrame(() => modal.classList.add('open'));
         document.body.style.overflow = 'hidden';
-        modalVideo.play().catch(() => {});
+        
+        try {
+            await modalVideo.play();
+            console.log('▶️ Video playing');
+        } catch (err) {
+            console.error('❌ Video play failed:', err);
+            // Some browsers require explicit load if src is changed
+            modalVideo.load();
+        }
     }
 
     function closeModal() {
-        isModalOpen = false; // Resume animations
+        isModalOpen = false; 
         modal.classList.remove('open');
         document.body.style.overflow = '';
         modalVideo.pause();
-        const source = modalVideo.querySelector('source');
-        if (source) { source.src = ''; modalVideo.load(); }
+        modalVideo.src = '';
+        modalVideo.load();
         // Hide after transition ends
         setTimeout(() => { modal.style.display = 'none'; }, 450);
     }
