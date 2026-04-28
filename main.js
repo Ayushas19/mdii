@@ -458,29 +458,43 @@ function initVideoSystem() {
         console.log('🎥 Opening video:', encodedSrc);
         isModalOpen = true;
 
-        // 1. Show modal FIRST so video element is in the DOM
-        // Force reflow so CSS transition fires on the class change
+        // 1. Show modal first, force reflow so CSS transition fires
         modal.offsetHeight; // eslint-disable-line no-unused-expressions
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
 
-        // 2. Set source ONCE — do NOT call load() before setting src,
-        //    and do NOT call load() again after — the browser does it automatically
-        //    when src changes and play() is called.
+        // 2. Set source once — browser handles internal load automatically
         modalVideo.pause();
         modalVideo.removeAttribute('src');
+
+        // Ensure inline playback on iOS (programmatic + HTML attr)
+        modalVideo.setAttribute('playsinline', '');
+        modalVideo.setAttribute('webkit-playsinline', '');
+        modalVideo.playsInline = true;
+
         modalVideo.src = encodedSrc;
 
-        // 3. Play — on failure, just mute and retry (autoplay policy)
-        const playPromise = modalVideo.play();
-        if (playPromise !== undefined) {
-            playPromise.catch(err => {
-                console.warn('⚠️ Autoplay blocked, retrying muted:', err);
-                modalVideo.muted = true;
-                modalVideo.play()
-                    .then(() => { modalVideo.muted = false; })
-                    .catch(e => console.error('❌ Final play attempt failed:', e));
-            });
+        // 3. Mobile: iOS blocks unmuted autoplay — start muted, unmute after start
+        //    Desktop: play unmuted, fall back to muted retry
+        if (isMobile) {
+            modalVideo.muted = true;
+            const p = modalVideo.play();
+            if (p !== undefined) {
+                p.then(() => {
+                    modalVideo.muted = false;
+                }).catch(e => console.warn('⚠️ Mobile play failed:', e));
+            }
+        } else {
+            const playPromise = modalVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(err => {
+                    console.warn('⚠️ Autoplay blocked, retrying muted:', err);
+                    modalVideo.muted = true;
+                    modalVideo.play()
+                        .then(() => { modalVideo.muted = false; })
+                        .catch(e => console.error('❌ Final play attempt failed:', e));
+                });
+            }
         }
     }
 

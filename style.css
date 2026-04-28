@@ -2082,29 +2082,29 @@ body::after {
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding: 2rem;
+    padding: 1.5rem;
     background: linear-gradient(
         to top,
-        rgba(0,0,0,0.85) 0%,
-        rgba(0,0,0,0.4) 40%,
+        rgba(0,0,0,0.88) 0%,
+        rgba(0,0,0,0.45) 45%,
         transparent 100%
     );
-    gap: 0.6rem;
+    gap: 0.5rem;
     transition: background 0.4s;
 }
 
 .hero-canvas-frame:hover .hero-canvas-overlay {
     background: linear-gradient(
         to top,
-        rgba(0,0,0,0.9) 0%,
-        rgba(0,0,0,0.5) 50%,
+        rgba(0,0,0,0.92) 0%,
+        rgba(0,0,0,0.55) 55%,
         rgba(0,0,0,0.1) 100%
     );
 }
 
 .hero-canvas-title {
     font-family: var(--font-hero);
-    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-size: clamp(0.9rem, 3vw, 1.5rem);
     color: #fff;
     text-align: center;
     line-height: 1.2;
@@ -2115,22 +2115,32 @@ body::after {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.3rem;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
 }
 
+/* WATCH NOW pill — always visible (mobile has no hover) */
 .hero-canvas-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     font-family: var(--font-ui);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--green);
-    text-shadow: 0 0 10px var(--green-glow);
-    transition: letter-spacing 0.3s;
+    letter-spacing: 0.15em;
+    color: #000;
+    background: var(--green);
+    padding: 0.55rem 1.4rem;
+    border-radius: 100px;
+    box-shadow: 0 0 20px var(--green-glow), 0 4px 16px rgba(0,0,0,0.4);
+    transition: box-shadow 0.3s, transform 0.3s, letter-spacing 0.3s;
+    white-space: nowrap;
 }
 
 .hero-canvas-frame:hover .hero-canvas-cta {
-    letter-spacing: 0.3em;
+    box-shadow: 0 0 35px var(--green), 0 4px 20px rgba(0,0,0,0.5);
+    transform: scale(1.06);
+    letter-spacing: 0.22em;
 }
 
 /* Animated corner brackets */
@@ -2175,8 +2185,20 @@ body::after {
 
 @media (max-width: 768px) {
     .hero-canvas-frame { aspect-ratio: 16/9; }
-    .hero-canvas-overlay { padding: 1rem; }
-    .hero-canvas-title { font-size: 0.95rem; }
+    .hero-canvas-overlay {
+        padding: 0.85rem;
+        justify-content: flex-end;
+        gap: 0.4rem;
+    }
+    .hero-canvas-title { font-size: 0.85rem; line-height: 1.15; }
+    /* Always show WATCH NOW on mobile — no hover state on touch */
+    .hero-canvas-cta {
+        font-size: 0.72rem;
+        padding: 0.45rem 1rem;
+        letter-spacing: 0.12em;
+    }
+    .hero-canvas-corner { width: 14px; height: 14px; }
+    .tut-ep-badge { font-size: 0.58rem; padding: 2px 6px; }
 }
 
 /* ── Modal: Cinematic Video Player ── */
@@ -2265,30 +2287,7 @@ body::after {
     .modal-close { top: -40px; right: 5px; font-size: 2rem; }
 }
 
-/* ── Hero canvas CTA — pill button style (no ring) ── */
-.hero-canvas-play {
-    margin-top: 0.5rem;
-}
-
-.hero-canvas-cta {
-    display: inline-block;
-    font-family: var(--font-ui);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: #000;
-    background: var(--green);
-    padding: 0.5rem 1.25rem;
-    border-radius: 100px;
-    box-shadow: 0 0 20px var(--green-glow);
-    transition: box-shadow 0.3s, transform 0.3s, letter-spacing 0.3s;
-}
-
-.hero-canvas-frame:hover .hero-canvas-cta {
-    box-shadow: 0 0 35px var(--green);
-    transform: scale(1.05);
-    letter-spacing: 0.25em;
-}
+/* ── Hero canvas CTA — duplicate block removed (defined above) ── */
 
 /* ══════════════════════════════════════════
    CACHEBUGS FOOTER ANIMATION
