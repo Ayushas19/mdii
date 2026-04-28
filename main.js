@@ -454,14 +454,20 @@ function initVideoSystem() {
     if (!modal || !modalVideo) return;
 
     async function openModal(src) {
-        console.log('🎥 Opening video:', src);
+        const encodedSrc = encodeURI(src);
+        console.log('🎥 Opening video:', encodedSrc);
         isModalOpen = true; 
         
-        // Use direct src on video element for better reliability
-        modalVideo.src = src;
+        // Universal cross-browser pattern:
+        // 1. Reset video
+        modalVideo.pause();
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+        
+        // 2. Set new source
+        modalVideo.src = encodedSrc;
         
         modal.style.display = 'flex';
-        // rAF so display:flex is painted before opacity transition kicks in
         requestAnimationFrame(() => modal.classList.add('open'));
         document.body.style.overflow = 'hidden';
         
@@ -469,9 +475,13 @@ function initVideoSystem() {
             await modalVideo.play();
             console.log('▶️ Video playing');
         } catch (err) {
-            console.error('❌ Video play failed:', err);
-            // Some browsers require explicit load if src is changed
+            console.warn('⚠️ Play failed, retrying after load...', err);
             modalVideo.load();
+            // Fallback for browsers that block autoplay even after click
+            modalVideo.muted = true;
+            modalVideo.play().then(() => {
+                modalVideo.muted = false;
+            }).catch(e => console.error('❌ Final play attempt failed:', e));
         }
     }
 
