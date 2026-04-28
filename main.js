@@ -8,8 +8,8 @@ console.log('🚗 Wheelers PDI — init');
    DEVICE DETECTION
 ══════════════════════════════════════ */
 const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile/i.test(navigator.userAgent)
-    || window.innerWidth < 640;
-const isLowPerf = isMobile && (navigator.hardwareConcurrency <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4));
+    || window.innerWidth < 768;
+const isLowPerf = isMobile || (navigator.hardwareConcurrency <= 4);
 
 /* ══════════════════════════════════════
    GLOBAL BACKGROUND CAR (scroll-rotated)
@@ -26,9 +26,10 @@ function initBgCar() {
         canvas,
         antialias: !isLowPerf,
         alpha: true,
-        powerPreference: isLowPerf ? 'low-power' : 'high-performance',
+        powerPreference: 'low-power', // Default to low-power for background
     });
-    bgCarRenderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1 : 1.5));
+    // Limit pixel ratio on mobile to save GPU
+    bgCarRenderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
     bgCarRenderer.setSize(window.innerWidth, window.innerHeight);
     bgCarRenderer.setClearColor(0x000000, 0);
 
@@ -109,13 +110,13 @@ function initBgCar() {
 
     function bgAnimate(timestamp) {
         requestAnimationFrame(bgAnimate);
-        if (!isBgVisible) return; // SKIP RENDER if not visible
+        if (!isBgVisible || document.hidden) return; // SKIP RENDER if not visible or tab inactive
         
         if (timestamp - lastBgFrame < bgInterval) return;
         lastBgFrame = timestamp;
         
         // Gentle idle rotation
-        if (bgCarGroup) bgCarGroup.rotation.y += isLowPerf ? 0.0003 : 0.0006;
+        if (bgCarGroup) bgCarGroup.rotation.y += isLowPerf ? 0.0002 : 0.0004;
         bgCarRenderer.render(bgCarScene, bgCarCamera);
     }
     requestAnimationFrame(bgAnimate);
@@ -243,7 +244,7 @@ function initParticles() {
     }
     resize();
 
-    const count = isMobile ? 50 : 120;
+    const count = isMobile ? 30 : 80;
 
     class Particle {
         constructor() { this.reset(true); }
@@ -283,6 +284,7 @@ function initParticles() {
 
     function animate(ts) {
         requestAnimationFrame(animate);
+        if (document.hidden) return; // Stop when tab inactive
         if (ts - lastPFrame < pInterval) return;
         lastPFrame = ts;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -778,8 +780,9 @@ function initHighwayCanvas() {
     function render(t) {
         if (!running) return;
         raf = requestAnimationFrame(render);
-        // cap to ~40fps for performance
-        if (t - lastT < 25) return;
+        if (document.hidden) return; // Stop when tab inactive
+        // cap to ~30fps for performance
+        if (t - lastT < 33) return;
         lastT = t;
 
         ctx.clearRect(0, 0, W, H);
@@ -1119,7 +1122,8 @@ function initHeroCarCanvas() {
     function render(t) {
         if (!running) return;
         raf = requestAnimationFrame(render);
-        if (t - lastT < 30) return; // ~33fps cap
+        if (document.hidden) return; // Stop when tab inactive
+        if (t - lastT < 40) return; // ~25fps cap for this background canvas
         lastT = t;
 
         ctx.clearRect(0, 0, rw(), rh());

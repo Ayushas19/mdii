@@ -202,15 +202,32 @@ export function initLoader(onProgress, onComplete) {
     });
 
     // ── RENDER LOOP ──
+    let isFinished = false;
     function loaderAnimate() {
+        if (isFinished) return;
         requestAnimationFrame(loaderAnimate);
         renderer.render(scene, camera);
     }
     loaderAnimate();
 
+    function cleanup() {
+        isFinished = true;
+        renderer.dispose();
+        scene.traverse(obj => {
+            if (obj.geometry) obj.geometry.dispose();
+            if (obj.material) {
+                if (Array.isArray(obj.material)) {
+                    obj.material.forEach(m => m.dispose());
+                } else {
+                    obj.material.dispose();
+                }
+            }
+        });
+    }
+
     // ── RESIZE - Throttled ──
     let resizeTimeout;
-    window.addEventListener('resize', () => {
+    const onResize = () => {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(() => {
             const h = Math.min(window.innerHeight * (window.innerWidth < 640 ? 0.62 : 0.72), 500);
@@ -219,5 +236,14 @@ export function initLoader(onProgress, onComplete) {
             renderer.setSize(window.innerWidth, h);
             canvas.style.height = h + 'px';
         }, 150);
-    });
+    };
+    window.addEventListener('resize', onResize);
+
+    // Update onComplete to call cleanup
+    const originalOnComplete = onComplete;
+    onComplete = () => {
+        cleanup();
+        window.removeEventListener('resize', onResize);
+        originalOnComplete && originalOnComplete();
+    };
 }
