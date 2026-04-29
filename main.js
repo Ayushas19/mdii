@@ -449,6 +449,8 @@ function initButtonEffects() {
 function initVideoSystem() {
     const modal = document.getElementById('video-modal');
     const modalVideo = document.getElementById('modal-video');
+    const modalIframe = document.getElementById('modal-iframe');
+    const videoContainer = modal?.querySelector('.video-container');
     const modalClose = document.getElementById('modal-close');
     const modalOverlay = modal?.querySelector('.modal-overlay');
     if (!modal || !modalVideo) return;
@@ -456,13 +458,43 @@ function initVideoSystem() {
     function openModal(src) {
         if (!src) return;
         
-        // Handle YouTube links by redirecting
-        if (src.includes('youtube.com') || src.includes('youtu.be')) {
-            console.log('🔗 Redirecting to YouTube:', src);
-            window.open(src, '_blank');
+        // Check if it's a YouTube link
+        const isYouTube = src.includes('youtube.com') || src.includes('youtu.be');
+        
+        if (isYouTube) {
+            console.log('🔗 Loading YouTube Embed:', src);
+            
+            // Transform YouTube Short URL to Embed URL
+            let embedUrl = src;
+            if (src.includes('/shorts/')) {
+                embedUrl = src.replace('/shorts/', '/embed/') + '?autoplay=1&rel=0';
+            } else if (src.includes('watch?v=')) {
+                embedUrl = src.replace('watch?v=', 'embed/') + '?autoplay=1&rel=0';
+            }
+            
+            // Show iframe, hide video
+            modalVideo.style.display = 'none';
+            modalIframe.style.display = 'block';
+            modalIframe.src = embedUrl;
+            
+            // Adjust container for vertical Shorts if needed
+            if (src.includes('/shorts/')) {
+                videoContainer?.classList.add('is-vertical');
+            } else {
+                videoContainer?.classList.remove('is-vertical');
+            }
+            
+            isModalOpen = true;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
             return;
         }
 
+        // Local Video Logic (Fallback)
+        modalIframe.style.display = 'none';
+        modalVideo.style.display = 'block';
+        videoContainer?.classList.remove('is-vertical');
+        
         const encodedSrc = encodeURI(src);
         console.log('🎥 Video System — Loading local video:', encodedSrc);
         isModalOpen = true;
@@ -478,55 +510,41 @@ function initVideoSystem() {
         // Set up event listeners BEFORE setting src to avoid race conditions
         const startPlayback = () => {
             console.log('✅ Video System — Ready to play');
-            modalVideo.muted = true; // Start muted to satisfy most browser policies
+            modalVideo.muted = true; 
             
             const playPromise = modalVideo.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => {
-                    console.log('▶️ Video System — Playback started');
-                    // Unmute after a short delay for a smoother experience
-                    setTimeout(() => { 
-                        modalVideo.muted = false; 
-                        console.log('🔊 Video System — Unmuted');
-                    }, 200);
+                    setTimeout(() => { modalVideo.muted = false; }, 200);
                 }).catch(err => {
-                    console.warn('⚠️ Video System — Playback failed, keeping muted:', err);
                     modalVideo.muted = true;
-                    modalVideo.play().catch(e => console.error('❌ Video System — Final play attempt failed:', e));
+                    modalVideo.play().catch(e => console.error('❌ Video System failed:', e));
                 });
             }
-            // Clean up listeners
             modalVideo.removeEventListener('canplay', startPlayback);
         };
 
         modalVideo.addEventListener('canplay', startPlayback);
-        
-        // Add error handling
         modalVideo.onerror = (e) => {
-            console.error('❌ Video System — Error loading video source:', encodedSrc, e);
-            alert('Error loading video: ' + encodedSrc + '\n\nPlease ensure the file exists in the content folder.');
+            alert('Error loading video: ' + encodedSrc);
         };
 
-        // Set source and load
         modalVideo.src = encodedSrc;
         modalVideo.load();
-        
-        // Fallback: if canplay doesn't fire within 3s, try to play anyway
-        setTimeout(() => {
-            if (isModalOpen && modalVideo.paused) {
-                console.log('🕒 Video System — Canplay timeout, forcing play attempt...');
-                startPlayback();
-            }
-        }, 3000);
     }
 
     function closeModal() {
         isModalOpen = false;
         modal.classList.remove('open');
         document.body.style.overflow = '';
+        
+        // Stop local video
         modalVideo.pause();
         modalVideo.src = '';
-        modalVideo.load(); // Force reset
+        modalVideo.load();
+        
+        // Stop iframe
+        modalIframe.src = '';
     }
 
     modalClose?.addEventListener('click', closeModal);

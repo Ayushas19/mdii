@@ -2296,6 +2296,13 @@ body::after {
     overflow: hidden;
     border: 1px solid var(--glass-border);
     box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8), 0 0 40px var(--green-glow2);
+    transition: aspect-ratio 0.4s var(--ease-out), max-width 0.4s var(--ease-out);
+    margin: 0 auto;
+}
+
+.video-container.is-vertical {
+    aspect-ratio: 9/16;
+    max-width: 400px;
 }
 
 #modal-video {
