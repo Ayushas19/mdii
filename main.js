@@ -475,26 +475,19 @@ function initVideoSystem() {
         modalVideo.src = encodedSrc;
         modalVideo.load();
 
-        const attemptPlay = () => {
-            const playPromise = modalVideo.play();
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    // On mobile, we might need to unmute after playing starts
-                    if (isMobile) modalVideo.muted = false;
-                }).catch(err => {
-                    console.warn('⚠️ Playback blocked, retrying muted:', err);
-                    modalVideo.muted = true;
-                    modalVideo.play().catch(e => console.error('❌ Final play attempt failed:', e));
-                });
-            }
-        };
+        // 3. Play logic: Start muted to bypass autoplay blocks, then unmute
+        modalVideo.muted = true;
+        const playPromise = modalVideo.play();
 
-        if (isMobile) {
-            modalVideo.muted = true;
-            // Small delay for some mobile browsers to register the src change
-            setTimeout(attemptPlay, 150);
-        } else {
-            attemptPlay();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                // Video is playing, now we can unmute
+                modalVideo.muted = false;
+            }).catch(err => {
+                console.warn('⚠️ Playback blocked, retrying muted:', err);
+                modalVideo.muted = true;
+                modalVideo.play().catch(e => console.error('❌ Final play attempt failed:', e));
+            });
         }
     }
 
