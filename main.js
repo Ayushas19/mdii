@@ -475,20 +475,19 @@ function initVideoSystem() {
         modalVideo.src = encodedSrc;
         modalVideo.load();
 
-        // 3. Play logic: Start muted to bypass autoplay blocks, then unmute
-        modalVideo.muted = true;
-        const playPromise = modalVideo.play();
-
-        if (playPromise !== undefined) {
-            playPromise.then(() => {
-                // Video is playing, now we can unmute
-                modalVideo.muted = false;
+        // Use oncanplay to trigger playback as soon as the engine is ready
+        modalVideo.oncanplay = () => {
+            modalVideo.muted = true;
+            modalVideo.play().then(() => {
+                // Success! Give it a tiny moment before unmuting for smoothness
+                setTimeout(() => { modalVideo.muted = false; }, 150);
             }).catch(err => {
-                console.warn('⚠️ Playback blocked, retrying muted:', err);
+                console.warn('⚠️ Initial play failed, retrying muted:', err);
                 modalVideo.muted = true;
                 modalVideo.play().catch(e => console.error('❌ Final play attempt failed:', e));
             });
-        }
+            modalVideo.oncanplay = null; // Prevent multiple triggers
+        };
     }
 
     function closeModal() {
@@ -504,7 +503,7 @@ function initVideoSystem() {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
     document.getElementById('hero-video-trigger')?.addEventListener('click', () => {
-        openModal('conent/Wheelers Video-1.mp4');
+        openModal('content/Wheelers Video-1.mp4');
     });
 
     document.querySelectorAll('.tut-featured-thumb[data-video]').forEach(el => {
