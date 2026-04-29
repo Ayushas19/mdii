@@ -454,40 +454,62 @@ function initVideoSystem() {
     if (!modal || !modalVideo) return;
 
     function openModal(src) {
+        if (!src) return;
         const encodedSrc = encodeURI(src);
-        console.log('🎥 Opening video:', encodedSrc);
+        console.log('🎥 Video System — Loading:', encodedSrc);
         isModalOpen = true;
 
-        // 1. Show modal first, force reflow so CSS transition fires
-        modal.offsetHeight; // eslint-disable-line no-unused-expressions
+        // Reset video state
+        modalVideo.pause();
+        modalVideo.currentTime = 0;
+        
+        // Ensure modal is visible before playback
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
 
-        // 2. Set source once — browser handles internal load automatically
-        modalVideo.pause();
-        modalVideo.removeAttribute('src');
+        // Set up event listeners BEFORE setting src to avoid race conditions
+        const startPlayback = () => {
+            console.log('✅ Video System — Ready to play');
+            modalVideo.muted = true; // Start muted to satisfy most browser policies
+            
+            const playPromise = modalVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('▶️ Video System — Playback started');
+                    // Unmute after a short delay for a smoother experience
+                    setTimeout(() => { 
+                        modalVideo.muted = false; 
+                        console.log('🔊 Video System — Unmuted');
+                    }, 200);
+                }).catch(err => {
+                    console.warn('⚠️ Video System — Playback failed, keeping muted:', err);
+                    modalVideo.muted = true;
+                    modalVideo.play().catch(e => console.error('❌ Video System — Final play attempt failed:', e));
+                });
+            }
+            // Clean up listeners
+            modalVideo.removeEventListener('canplay', startPlayback);
+        };
 
-        // Ensure inline playback on iOS (programmatic + HTML attr)
-        modalVideo.setAttribute('playsinline', '');
-        modalVideo.setAttribute('webkit-playsinline', '');
-        modalVideo.playsInline = true;
+        modalVideo.addEventListener('canplay', startPlayback);
+        
+        // Add error handling
+        modalVideo.onerror = (e) => {
+            console.error('❌ Video System — Error loading video source:', encodedSrc, e);
+            alert('Error loading video. Please check your internet connection or file path.');
+        };
 
+        // Set source and load
         modalVideo.src = encodedSrc;
         modalVideo.load();
-
-        // Use oncanplay to trigger playback as soon as the engine is ready
-        modalVideo.oncanplay = () => {
-            modalVideo.muted = true;
-            modalVideo.play().then(() => {
-                // Success! Give it a tiny moment before unmuting for smoothness
-                setTimeout(() => { modalVideo.muted = false; }, 150);
-            }).catch(err => {
-                console.warn('⚠️ Initial play failed, retrying muted:', err);
-                modalVideo.muted = true;
-                modalVideo.play().catch(e => console.error('❌ Final play attempt failed:', e));
-            });
-            modalVideo.oncanplay = null; // Prevent multiple triggers
-        };
+        
+        // Fallback: if canplay doesn't fire within 3s, try to play anyway
+        setTimeout(() => {
+            if (isModalOpen && modalVideo.paused) {
+                console.log('🕒 Video System — Canplay timeout, forcing play attempt...');
+                startPlayback();
+            }
+        }, 3000);
     }
 
     function closeModal() {
