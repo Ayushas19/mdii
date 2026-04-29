@@ -455,8 +455,16 @@ function initVideoSystem() {
 
     function openModal(src) {
         if (!src) return;
+        
+        // Handle YouTube links by redirecting
+        if (src.includes('youtube.com') || src.includes('youtu.be')) {
+            console.log('🔗 Redirecting to YouTube:', src);
+            window.open(src, '_blank');
+            return;
+        }
+
         const encodedSrc = encodeURI(src);
-        console.log('🎥 Video System — Loading:', encodedSrc);
+        console.log('🎥 Video System — Loading local video:', encodedSrc);
         isModalOpen = true;
 
         // Reset video state
@@ -525,20 +533,15 @@ function initVideoSystem() {
     modalOverlay?.addEventListener('click', closeModal);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
-    document.getElementById('hero-video-trigger')?.addEventListener('click', () => {
-        openModal('content/Wheelers_1.mp4');
-    });
-
-    document.querySelectorAll('.tut-featured-thumb[data-video]').forEach(el => {
-        el.addEventListener('click', () => openModal(el.dataset.video));
-    });
-
-    document.querySelectorAll('.tut-card[data-video]').forEach(el => {
-        el.addEventListener('click', () => openModal(el.dataset.video));
-    });
-
-    document.querySelectorAll('button[data-video]').forEach(btn => {
-        btn.addEventListener('click', () => openModal(btn.dataset.video));
+    // Dynamic listeners for all video triggers
+    document.querySelectorAll('[data-video]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            const src = el.getAttribute('data-video');
+            if (src) {
+                e.preventDefault();
+                openModal(src);
+            }
+        });
     });
 }
 
