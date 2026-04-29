@@ -503,7 +503,7 @@ function initVideoSystem() {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
     document.getElementById('hero-video-trigger')?.addEventListener('click', () => {
-        openModal('content/Wheelers Video-1.mp4');
+        openModal('content/Wheelers_1.mp4');
     });
 
     document.querySelectorAll('.tut-featured-thumb[data-video]').forEach(el => {
