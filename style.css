@@ -570,13 +570,24 @@ body::after {
    HERO SECTION
 ══════════════════════════════════════════ */
 .hero {
-    min-height: 100svh; /* svh for mobile browser chrome */
+    min-height: 100svh;
     min-height: 100vh;
     display: flex;
     align-items: center;
     padding-top: 70px;
     position: relative;
     overflow: hidden;
+}
+
+@media (max-width: 860px) {
+    .hero {
+        height: auto;
+        min-height: auto;
+        display: block;
+        padding-top: 100px;
+        padding-bottom: 60px;
+        overflow: visible;
+    }
 }
 
 .hero::before {
@@ -2083,26 +2094,17 @@ body::after {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-end;
-    /* Increased bottom padding to pull content up and prevent edge clipping */
-    padding: 1.5rem 1rem 20%;
-    background: linear-gradient(
-        to top,
-        rgba(0,0,0,0.88) 0%,
-        rgba(0,0,0,0.45) 45%,
-        transparent 100%
-    );
-    gap: 0.4rem;
+    justify-content: center;
+    /* Center content vertically to guarantee visibility on all aspect ratios */
+    padding: 1.5rem 1rem;
+    background: rgba(0,0,0,0.4);
+    gap: 0.6rem;
     transition: background 0.4s;
+    z-index: 10;
 }
 
 .hero-canvas-frame:hover .hero-canvas-overlay {
-    background: linear-gradient(
-        to top,
-        rgba(0,0,0,0.92) 0%,
-        rgba(0,0,0,0.55) 55%,
-        rgba(0,0,0,0.1) 100%
-    );
+    background: rgba(0,0,0,0.6);
 }
 
 .hero-canvas-title {
@@ -2120,7 +2122,6 @@ body::after {
     flex-direction: column;
     align-items: center;
     gap: 0.3rem;
-    margin-top: 0.2rem;
 }
 
 /* WATCH NOW pill — always visible (mobile has no hover) */
