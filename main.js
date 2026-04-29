@@ -473,28 +473,28 @@ function initVideoSystem() {
         modalVideo.playsInline = true;
 
         modalVideo.src = encodedSrc;
+        modalVideo.load();
 
-        // 3. Mobile: iOS blocks unmuted autoplay — start muted, unmute after start
-        //    Desktop: play unmuted, fall back to muted retry
-        if (isMobile) {
-            modalVideo.muted = true;
-            const p = modalVideo.play();
-            if (p !== undefined) {
-                p.then(() => {
-                    modalVideo.muted = false;
-                }).catch(e => console.warn('⚠️ Mobile play failed:', e));
-            }
-        } else {
+        const attemptPlay = () => {
             const playPromise = modalVideo.play();
             if (playPromise !== undefined) {
-                playPromise.catch(err => {
-                    console.warn('⚠️ Autoplay blocked, retrying muted:', err);
+                playPromise.then(() => {
+                    // On mobile, we might need to unmute after playing starts
+                    if (isMobile) modalVideo.muted = false;
+                }).catch(err => {
+                    console.warn('⚠️ Playback blocked, retrying muted:', err);
                     modalVideo.muted = true;
-                    modalVideo.play()
-                        .then(() => { modalVideo.muted = false; })
-                        .catch(e => console.error('❌ Final play attempt failed:', e));
+                    modalVideo.play().catch(e => console.error('❌ Final play attempt failed:', e));
                 });
             }
+        };
+
+        if (isMobile) {
+            modalVideo.muted = true;
+            // Small delay for some mobile browsers to register the src change
+            setTimeout(attemptPlay, 150);
+        } else {
+            attemptPlay();
         }
     }
 
