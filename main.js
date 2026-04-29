@@ -496,7 +496,7 @@ function initVideoSystem() {
         // Add error handling
         modalVideo.onerror = (e) => {
             console.error('❌ Video System — Error loading video source:', encodedSrc, e);
-            alert('Error loading video. Please check your internet connection or file path.');
+            alert('Error loading video: ' + encodedSrc + '\n\nPlease ensure the file exists in the content folder.');
         };
 
         // Set source and load
@@ -518,6 +518,7 @@ function initVideoSystem() {
         document.body.style.overflow = '';
         modalVideo.pause();
         modalVideo.src = '';
+        modalVideo.load(); // Force reset
     }
 
     modalClose?.addEventListener('click', closeModal);
