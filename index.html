@@ -1,756 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#080c0a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-    <!-- Primary Meta Tags -->
-    <title>Wheelers PDI | Premium Car Inspection in Kanpur & Lucknow</title>
-    <meta name="title" content="Wheelers PDI | Premium Car Inspection in Kanpur & Lucknow">
-    <meta name="description"
-        content="Expert 300+ point car inspection at your doorstep. Professional pre-purchase and pre-delivery inspections in Kanpur and Lucknow. Don't buy blind, inspect first.">
-    <meta name="keywords"
-        content="car inspection, PDI Kanpur, car checkup Lucknow, pre-delivery inspection, used car inspection, Wheelers PDI">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://wheelerspdi.com/">
-    <meta property="og:title" content="Wheelers PDI | Expert Car Inspection">
-    <meta property="og:description"
-        content="Expert 300+ point car inspection at your doorstep. Professional pre-purchase and pre-delivery inspections.">
-    <meta property="og:image" content="hero-car.png">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://wheelerspdi.com/">
-    <meta property="twitter:title" content="Wheelers PDI | Expert Car Inspection">
-    <meta property="twitter:description"
-        content="Expert 300+ point car inspection at your doorstep. Professional pre-purchase and pre-delivery inspections.">
-    <meta property="twitter:image" content="hero-car.png">
-
-    <link rel="stylesheet" href="style.css?v=2.1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheelers PDI | Expert Car Inspection in Kanpur & Lucknow</title>
+    <meta name="description" content="Professional 300+ point car inspection at your doorstep. Expert pre-purchase and pre-delivery inspections in Kanpur and Lucknow.">
+    
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Inter:wght@400;600;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Preload Critical Assets -->
-    <link rel="preload" href="style.css" as="style">
-    <link rel="preload" href="main.js" as="script">
-
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    
     <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
         "gsap": "https://cdn.skypack.dev/gsap"
       }
     }
     </script>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "AutoRepair",
-      "name": "Wheelers PDI",
-      "image": "https://wheelerspdi.com/hero-car.png",
-      "description": "Professional pre-purchase and pre-delivery car inspection services in Kanpur and Lucknow.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Kanpur",
-        "addressRegion": "Uttar Pradesh",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 26.4499,
-        "longitude": 80.3319
-      },
-      "url": "https://wheelerspdi.com",
-      "telephone": "+917068817772",
-      "priceRange": "₹1499 - ₹2500",
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "09:00",
-        "closes": "21:00"
-      }
-    }
-    </script>
 </head>
+<body>
 
-<body class="dark-theme">
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <img src="wheelers logo.png" alt="Wheelers PDI Logo">
+            </a>
+            <nav class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#videos">PDI in Action</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="header-contact">
+                <a href="tel:+917068817772" class="phone-link"><i class="fa-solid fa-phone"></i> +91 70688 17772</a>
+                <a href="https://wa.me/917068817772" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </header>
 
-    <!-- GLOBAL CAR BACKGROUND (scroll-rotated) -->
-    <div id="bg-car-wrap">
-        <canvas id="bg-car-canvas"></canvas>
-        <!-- Scan-line overlay -->
-        <div class="scan-lines"></div>
-        <!-- Grid overlay -->
-        <div class="grid-overlay"></div>
-    </div>
-
-    <!-- Particle field -->
-    <canvas id="particle-canvas"></canvas>
-
-    <!-- Loader Section -->
-    <div id="loader-container">
-        <canvas id="loader-canvas"></canvas>
-        <div class="loader-content">
-            <div class="loader-brand">WHEELERS<span>PDI</span></div>
-            <h1 class="loader-title">ASSEMBLING YOUR TRUST</h1>
-            <div class="progress-track">
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                    <div class="progress-glow"></div>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="section-label">Trusted Car Inspection</span>
+                <h1>DON'T BUY <span class="accent">BLIND</span>. <br>INSPECT FIRST.</h1>
+                <p>Expert pre-purchase & pre-delivery car inspection at your doorstep in <strong>Kanpur & Lucknow</strong>. We check 300+ points to ensure you get what you pay for.</p>
+                <div class="hero-btns">
+                    <a href="#pricing" class="btn btn-primary">View Pricing</a>
+                    <a href="https://wa.me/917068817772" class="btn btn-outline">WhatsApp Us</a>
                 </div>
-                <span class="progress-percent">0%</span>
             </div>
-            <div class="loader-tagline">PRECISION · INTEGRITY · TRANSPARENCY</div>
-            <button id="skip-loader" class="skip-btn">SKIP</button>
-        </div>
-    </div>
-
-    <!-- Main Content -->
-    <main id="main-content">
-
-        <!-- HEADER -->
-        <header class="header" id="main-header">
-            <div class="container navbar">
-                <div class="logo">WHEELERS<span>PDI</span></div>
-                <nav class="nav-links">
-                    <a href="#services">SERVICES</a>
-                    <a href="#about">ABOUT</a>
-                    <a href="#pricing">PRICING</a>
-                </nav>
-                <a href="https://wa.me/917068817772" class="btn-car" id="nav-cta">
-                    <span class="btn-car-body">
-                        <span class="btn-car-text">BOOK NOW</span>
-                    </span>
-                </a>
-                <button class="hamburger" id="hamburger" aria-label="Menu">
-                    <span></span><span></span><span></span>
-                </button>
+            <div class="hero-visual">
+                <div class="hero-image-wrap">
+                    <img src="hero_car_inspection.png" alt="Car Inspection Hotspots">
+                </div>
             </div>
-        </header>
-
-        <!-- Mobile Nav -->
-        <div class="mobile-nav" id="mobile-nav">
-            <a href="#services">SERVICES</a>
-            <a href="#about">ABOUT</a>
-            <a href="#pricing">PRICING</a>
-            <a href="https://wa.me/917068817772" target="_blank">BOOK INSPECTION</a>
         </div>
+    </section>
 
-        <!-- HERO SECTION -->
-        <section class="hero" id="hero">
-            <div class="hero-overlay"></div>
-            <div class="container hero-grid">
+    <!-- Services Section -->
+    <section id="services" class="section-padded">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Expertise</span>
+                <h2 class="section-title">Comprehensive <span class="accent">PDI Checklist</span></h2>
+                <p class="section-sub">Our engineers perform a detailed audit of every critical component before you sign the deal.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3>300+ Point Inspection</h3>
+                    <p>Comprehensive audit of body panels, paint depth, frame integrity and every visible component.</p>
+                </div>
+                
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3>Engine & Transmission</h3>
+                    <p>Deep mechanical scan to detect hidden leaks, abnormal wear, or transmission irregularities.</p>
+                </div>
+                
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3>Full OBD Diagnostic</h3>
+                    <p>Professional scanner tools to check all electronic control units and stored fault codes.</p>
+                </div>
+                
+                <div class="service-card" data-reveal>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h3>Photo/PDF Report</h3>
+                    <p>Detailed digital report with high-res photographic evidence delivered same-day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery Section -->
+    <section id="videos" class="section-padded" style="background: #f8fafc;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">PDI in Action</span>
+                <h2 class="section-title">Watch Our <span class="accent">Inspections</span></h2>
+                <p class="section-sub">See exactly how we work. Real-world inspections from Kanpur & Lucknow showrooms.</p>
+            </div>
+            
+            <div class="video-grid">
+                <!-- EP 01 -->
+                <div class="video-card" data-reveal data-video="https://youtube.com/shorts/vSpZR8o2Nuk">
+                    <img src="https://img.youtube.com/vi/vSpZR8o2Nuk/maxresdefault.jpg" class="video-thumb" alt="PDI Walkthrough">
+                    <div class="video-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+                    <div class="video-info"><h4>Full Walkthrough</h4><span>EP 01 • 1:24</span></div>
+                </div>
+                <!-- EP 02 -->
+                <div class="video-card" data-reveal data-video="https://youtube.com/shorts/zrLmdf4C5xs">
+                    <img src="https://img.youtube.com/vi/zrLmdf4C5xs/maxresdefault.jpg" class="video-thumb" alt="Engine Check">
+                    <div class="video-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+                    <div class="video-info"><h4>Underbody & Engine</h4><span>EP 02 • 0:58</span></div>
+                </div>
+                <!-- EP 03 -->
+                <div class="video-card" data-reveal data-video="https://youtube.com/shorts/7a-WOj1VaGk">
+                    <img src="https://img.youtube.com/vi/7a-WOj1VaGk/maxresdefault.jpg" class="video-thumb" alt="Diagnostic Scan">
+                    <div class="video-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+                    <div class="video-info"><h4>OBD Diagnostic Scan</h4><span>EP 03 • 1:12</span></div>
+                </div>
+                <!-- EP 04 -->
+                <div class="video-card" data-reveal data-video="https://youtube.com/shorts/MIZ8rpyPTs4">
+                    <img src="https://img.youtube.com/vi/MIZ8rpyPTs4/maxresdefault.jpg" class="video-thumb" alt="Client Review">
+                    <div class="video-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+                    <div class="video-info"><h4>Client Review</h4><span>EP 04 • 0:45</span></div>
+                </div>
+                <!-- EP 05 -->
+                <div class="video-card" data-reveal data-video="https://youtube.com/shorts/z85eXnTaM6g">
+                    <img src="https://img.youtube.com/vi/z85eXnTaM6g/maxresdefault.jpg" class="video-thumb" alt="Interior Check">
+                    <div class="video-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+                    <div class="video-info"><h4>Interior & Features</h4><span>EP 05 • 1:05</span></div>
+                </div>
+                <!-- EP 06 -->
+                <div class="video-card" data-reveal data-video="https://youtube.com/shorts/US9VGPjDUts">
+                    <img src="https://img.youtube.com/vi/US9VGPjDUts/maxresdefault.jpg" class="video-thumb" alt="Paint Test">
+                    <div class="video-overlay"><div class="play-btn"><i class="fa-solid fa-play"></i></div></div>
+                    <div class="video-info"><h4>Paint Thickness Test</h4><span>EP 06 • 0:52</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padded">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Pricing</span>
+                <h2 class="section-title">Simple & <span class="accent">Honest Pricing</span></h2>
+                <p class="section-sub">Transparent rates for all vehicle types. No hidden charges.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card" data-reveal>
+                    <div class="pricing-tier">HATCHBACK</div>
+                    <div class="pricing-amount"><span>₹</span>1,499</div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 150+ Point Inspection</li>
+                        <li><i class="fa-solid fa-check"></i> Engine & Body Check</li>
+                        <li><i class="fa-solid fa-check"></i> Interior/Exterior Review</li>
+                        <li><i class="fa-solid fa-check"></i> Digital Report</li>
+                    </ul>
+                    <a href="https://wa.me/917068817772" class="btn btn-outline" style="width: 100%;">Book Now</a>
+                </div>
+                
+                <div class="pricing-card" data-reveal>
+                    <div class="pricing-tier">SEDAN</div>
+                    <div class="pricing-amount"><span>₹</span>2,000</div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 300+ Point Inspection</li>
+                        <li><i class="fa-solid fa-check"></i> Full OBD Diagnostic</li>
+                        <li><i class="fa-solid fa-check"></i> Test Drive & Brake Audit</li>
+                        <li><i class="fa-solid fa-check"></i> Underbody Check</li>
+                    </ul>
+                    <a href="https://wa.me/917068817772" class="btn btn-primary" style="width: 100%;">Book Now</a>
+                </div>
+                
+                <div class="pricing-card" data-reveal>
+                    <div class="pricing-tier">SUV</div>
+                    <div class="pricing-amount"><span>₹</span>2,500</div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 400+ Point Inspection</li>
+                        <li><i class="fa-solid fa-check"></i> Deep OBD Scan</li>
+                        <li><i class="fa-solid fa-check"></i> Air Suspension Audit</li>
+                        <li><i class="fa-solid fa-check"></i> Video Report Included</li>
+                    </ul>
+                    <a href="https://wa.me/917068817772" class="btn btn-outline" style="width: 100%;">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-padded" style="background: #f4f7fa;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Questions?</span>
+                <h2 class="section-title">Frequently Asked <span class="accent">Questions</span></h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="service-card" style="margin-bottom: 20px; padding: 25px;" data-reveal>
+                    <h4 style="margin-bottom: 10px;">How long does an inspection take?</h4>
+                    <p>A standard inspection takes approximately 2 to 2.5 hours depending on the vehicle type and condition.</p>
+                </div>
+                <div class="service-card" style="margin-bottom: 20px; padding: 25px;" data-reveal>
+                    <h4 style="margin-bottom: 10px;">Do you provide a written report?</h4>
+                    <p>Yes, we provide a comprehensive PDF report with high-resolution photos and detailed findings within 2 hours of completion.</p>
+                </div>
+                <div class="service-card" style="margin-bottom: 20px; padding: 25px;" data-reveal>
+                    <h4 style="margin-bottom: 10px;">Are your engineers certified?</h4>
+                    <p>All our engineers are manufacturer-certified with extensive experience in automotive diagnostics and quality control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padded" style="background: #0F172A; color: white;">
+        <div class="container">
+            <div class="hero-grid">
                 <div class="hero-text">
-                    <div class="hero-badge">
-                        <span class="badge-dot"></span>
-                        CERTIFIED PRE-DELIVERY INSPECTION
-                    </div>
-                    <h1 class="hero-h1">
-                        <span class="line-wrap"><span class="reveal-line">DON'T BUY</span></span>
-                        <span class="line-wrap"><span class="reveal-line accent-line">BLIND.</span></span>
-                        <span class="line-wrap"><span class="reveal-line">INSPECT</span></span>
-                        <span class="line-wrap"><span class="reveal-line accent-line">FIRST.</span></span>
-                    </h1>
-                    <p class="hero-sub">Expert pre-purchase &amp; pre-delivery car inspection at your doorstep in
-                        <strong>Kanpur &amp; Lucknow</strong>.</p>
-                    <div class="hero-btns">
-                        <a href="#pricing" class="btn-car btn-large" id="hero-cta-1">
-                            <span class="btn-car-body">
-                                <span class="btn-car-left-curve"></span>
-                                <span class="btn-car-text">VIEW PRICING</span>
-                                <span class="btn-car-right-curve"></span>
-                            </span>
-                        </a>
-                        <a href="https://wa.me/917068817772" class="btn-car btn-large btn-car-ghost" id="hero-cta-2">
-                            <span class="btn-car-body">
-                                <span class="btn-car-left-curve"></span>
-                                <span class="btn-car-text">WHATSAPP US</span>
-                                <span class="btn-car-right-curve"></span>
-                            </span>
-                        </a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat"><span class="stat-num" data-target="1500">0</span><span>+</span>
-                            <div class="stat-label">Inspections</div>
-                        </div>
-                        <div class="stat-div"></div>
-                        <div class="stat"><span class="stat-num" data-target="300">0</span><span>+</span>
-                            <div class="stat-label">Check Points</div>
-                        </div>
-                        <div class="stat-div"></div>
-                        <div class="stat"><span class="stat-num" data-target="99">0</span><span>%</span>
-                            <div class="stat-label">Accuracy</div>
-                        </div>
-                    </div>
+                    <span class="section-label">Why Choose Us</span>
+                    <h2 class="section-title">Trusted By <span class="accent">Car Buyers</span></h2>
+                    <p style="color: #94A3B8;">Wheelers PDI brings certified automotive expertise directly to your showroom. Our engineers inspect your vehicle before you pay — so you buy with absolute confidence.</p>
+                    <ul class="pricing-features" style="border: none;">
+                        <li style="color: white; border: none; padding-left: 0;"><i class="fa-solid fa-circle-check"></i> Manufacturer-certified engineers</li>
+                        <li style="color: white; border: none; padding-left: 0;"><i class="fa-solid fa-circle-check"></i> Same-day photographic report</li>
+                        <li style="color: white; border: none; padding-left: 0;"><i class="fa-solid fa-circle-check"></i> Pan-Kanpur & Lucknow coverage</li>
+                        <li style="color: white; border: none; padding-left: 0;"><i class="fa-solid fa-circle-check"></i> No affiliation with dealers</li>
+                    </ul>
                 </div>
                 <div class="hero-visual">
-                    <div class="hero-canvas-frame" id="hero-video-trigger" data-video="https://youtube.com/shorts/vSpZR8o2Nuk"
-                        role="button" tabindex="0" aria-label="Watch Full Inspection Walkthrough">
-                        <canvas id="hero-car-canvas"></canvas>
-                        <div class="hero-canvas-overlay">
-                            <span class="tut-ep-badge">EP 01 &bull; FULL WALKTHROUGH</span>
-                            <h3 class="hero-canvas-title">Full Inspection<br>Walkthrough</h3>
-                            <div class="hero-canvas-play">
-                                <span class="hero-canvas-cta">&#x25B6;&nbsp; WATCH NOW</span>
+                    <div style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.1);">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">1500+</div>
+                                <div style="color: #94A3B8;">Inspections</div>
                             </div>
-                        </div>
-                        <div class="hero-canvas-corner hero-canvas-corner--tl"></div>
-                        <div class="hero-canvas-corner hero-canvas-corner--tr"></div>
-                        <div class="hero-canvas-corner hero-canvas-corner--bl"></div>
-                        <div class="hero-canvas-corner hero-canvas-corner--br"></div>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- TUTORIALS GALLERY -->
-        <section id="tutorials" class="tutorials-section section-padded">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">EXPERT INSIGHTS</span>
-                    <h2 class="section-title">WATCH OUR<br><span class="accent">PDI IN ACTION</span></h2>
-                    <p class="section-sub">Real inspections. Real expertise. See exactly what you're paying for.</p>
-                </div>
-
-                <!-- Grid: Pure CSS highway cards with signboards -->
-
-                <div class="tut-grid">
-                    <div class="tut-card" data-reveal data-video="https://youtube.com/shorts/vSpZR8o2Nuk">
-                        <div class="tut-card-highway" style="--sky1:#001a0d;--sky2:#002e18;--accent-clr:#00ff88">
-                            <div class="hw-stars"></div>
-                            <div class="hw-road-card">
-                                <div class="hw-dash-card"></div>
-                            </div>
-                            <div class="hw-car-card">
-                                <svg viewBox="0 0 44 34" fill="none">
-                                    <rect x="4" y="4" width="36" height="24" rx="5" fill="#111" stroke="#00ff88"
-                                        stroke-width="1.2" />
-                                    <rect x="9" y="1" width="26" height="14" rx="3" fill="#0a0a0a" stroke="#00ff88"
-                                        stroke-width="0.8" />
-                                    <rect x="4" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#00ff88"
-                                        stroke-width="1.2" />
-                                    <rect x="30" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#00ff88"
-                                        stroke-width="1.2" />
-                                    <rect x="5" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="30" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="12" y="20" width="20" height="3" rx="1" fill="#0a0a0a" stroke="#00ff88"
-                                        stroke-width="0.5" />
-                                    <rect x="18" y="28" width="8" height="4" rx="1" fill="#ff2200" opacity="0.85" />
-                                    <line x1="22" y1="4" x2="22" y2="15" stroke="#00ff88" stroke-width="0.6"
-                                        opacity="0.4" />
-                                </svg>
-                            </div>
-                            <div class="hw-sign-card">
-                                <span class="hw-sign-ep">EP 01</span>
-                                <div class="hw-sign-title">Full Inspection<br>Walkthrough</div>
-                                <svg class="hw-sign-play" viewBox="0 0 24 24" width="22">
-                                    <circle cx="12" cy="12" r="11" stroke="#00ff88" stroke-width="1.5"
-                                        fill="rgba(0,255,136,0.12)" />
-                                    <path fill="#00ff88" d="M10 8l7 4-7 4z" />
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="tut-card-info">
-                            <span class="tut-ep-badge">EP 01</span>
-                            <h4>Full Inspection Walkthrough</h4>
-                            <span class="tut-duration">&#x23F1; 1:24</span>
-                        </div>
-                    </div>
-                    <div class="tut-card" data-reveal data-video="https://youtube.com/shorts/zrLmdf4C5xs">
-                        <div class="tut-card-highway" style="--sky1:#0d0d1a;--sky2:#1a1a2e;--accent-clr:#00ff88">
-                            <div class="hw-stars"></div>
-                            <div class="hw-road-card">
-                                <div class="hw-dash-card"></div>
-                            </div>
-                            <div class="hw-car-card">
-                                <svg viewBox="0 0 44 34" fill="none">
-                                    <rect x="4" y="4" width="36" height="24" rx="5" fill="#111" stroke="#00ff88"
-                                        stroke-width="1.2" />
-                                    <rect x="9" y="1" width="26" height="14" rx="3" fill="#0a0a0a" stroke="#00ff88"
-                                        stroke-width="0.8" />
-                                    <rect x="4" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#00ff88"
-                                        stroke-width="1.2" />
-                                    <rect x="30" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#00ff88"
-                                        stroke-width="1.2" />
-                                    <rect x="5" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="30" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="12" y="20" width="20" height="3" rx="1" fill="#0a0a0a" stroke="#00ff88"
-                                        stroke-width="0.5" />
-                                    <rect x="18" y="28" width="8" height="4" rx="1" fill="#ff2200" opacity="0.85" />
-                                    <line x1="22" y1="4" x2="22" y2="15" stroke="#00ff88" stroke-width="0.6"
-                                        opacity="0.4" />
-                                </svg>
-                            </div>
-                            <div class="hw-sign-card">
-                                <span class="hw-sign-ep">EP 02</span>
-                                <div class="hw-sign-title">Underbody<br>&amp; Engine Check</div>
-                                <svg class="hw-sign-play" viewBox="0 0 24 24" width="22">
-                                    <circle cx="12" cy="12" r="11" stroke="#00ff88" stroke-width="1.5"
-                                        fill="rgba(0,255,136,0.12)" />
-                                    <path fill="#00ff88" d="M10 8l7 4-7 4z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tut-card" data-reveal data-video="https://youtube.com/shorts/7a-WOj1VaGk">
-                        <div class="tut-card-highway" style="--sky1:#0a0a1f;--sky2:#16213e;--accent-clr:#00d4ff">
-                            <div class="hw-stars"></div>
-                            <div class="hw-road-card">
-                                <div class="hw-dash-card"></div>
-                            </div>
-                            <div class="hw-car-card">
-                                <svg viewBox="0 0 44 34" fill="none">
-                                    <rect x="4" y="4" width="36" height="24" rx="5" fill="#111" stroke="#00d4ff"
-                                        stroke-width="1.2" />
-                                    <rect x="9" y="1" width="26" height="14" rx="3" fill="#0a0a0a" stroke="#00d4ff"
-                                        stroke-width="0.8" />
-                                    <rect x="4" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#00d4ff"
-                                        stroke-width="1.2" />
-                                    <rect x="30" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#00d4ff"
-                                        stroke-width="1.2" />
-                                    <rect x="5" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="30" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="12" y="20" width="20" height="3" rx="1" fill="#0a0a0a" stroke="#00d4ff"
-                                        stroke-width="0.5" />
-                                    <rect x="18" y="28" width="8" height="4" rx="1" fill="#ff2200" opacity="0.85" />
-                                    <line x1="22" y1="4" x2="22" y2="15" stroke="#00d4ff" stroke-width="0.6"
-                                        opacity="0.4" />
-                                </svg>
-                            </div>
-                            <div class="hw-sign-card">
-                                <span class="hw-sign-ep" style="color:#00d4ff;border-color:#00d4ff">EP 03</span>
-                                <div class="hw-sign-title">Electronic<br>Diagnostic Scan</div>
-                                <svg class="hw-sign-play" viewBox="0 0 24 24" width="22">
-                                    <circle cx="12" cy="12" r="11" stroke="#00d4ff" stroke-width="1.5"
-                                        fill="rgba(0,212,255,0.12)" />
-                                    <path fill="#00d4ff" d="M10 8l7 4-7 4z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tut-card" data-reveal data-video="https://youtube.com/shorts/MIZ8rpyPTs4">
-                        <div class="tut-card-highway" style="--sky1:#1a0a0a;--sky2:#2e1616;--accent-clr:#ff6b35">
-                            <div class="hw-stars"></div>
-                            <div class="hw-road-card">
-                                <div class="hw-dash-card"></div>
-                            </div>
-                            <div class="hw-car-card">
-                                <svg viewBox="0 0 44 34" fill="none">
-                                    <rect x="4" y="4" width="36" height="24" rx="5" fill="#111" stroke="#ff6b35"
-                                        stroke-width="1.2" />
-                                    <rect x="9" y="1" width="26" height="14" rx="3" fill="#0a0a0a" stroke="#ff6b35"
-                                        stroke-width="0.8" />
-                                    <rect x="4" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#ff6b35"
-                                        stroke-width="1.2" />
-                                    <rect x="30" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#ff6b35"
-                                        stroke-width="1.2" />
-                                    <rect x="5" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="30" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="12" y="20" width="20" height="3" rx="1" fill="#0a0a0a" stroke="#ff6b35"
-                                        stroke-width="0.5" />
-                                    <rect x="18" y="28" width="8" height="4" rx="1" fill="#ff2200" opacity="0.85" />
-                                    <line x1="22" y1="4" x2="22" y2="15" stroke="#ff6b35" stroke-width="0.6"
-                                        opacity="0.4" />
-                                </svg>
-                            </div>
-                            <div class="hw-sign-card">
-                                <span class="hw-sign-ep" style="color:#ff6b35;border-color:#ff6b35">EP 04</span>
-                                <div class="hw-sign-title">Client Review<br>&amp; Feedback</div>
-                                <svg class="hw-sign-play" viewBox="0 0 24 24" width="22">
-                                    <circle cx="12" cy="12" r="11" stroke="#ff6b35" stroke-width="1.5"
-                                        fill="rgba(255,107,53,0.12)" />
-                                    <path fill="#ff6b35" d="M10 8l7 4-7 4z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tut-card" data-reveal data-video="https://youtube.com/shorts/z85eXnTaM6g">
-                        <div class="tut-card-highway" style="--sky1:#080d1a;--sky2:#0f1f35;--accent-clr:#a855f7">
-                            <div class="hw-stars"></div>
-                            <div class="hw-road-card">
-                                <div class="hw-dash-card"></div>
-                            </div>
-                            <div class="hw-car-card">
-                                <svg viewBox="0 0 44 34" fill="none">
-                                    <rect x="4" y="4" width="36" height="24" rx="5" fill="#111" stroke="#a855f7"
-                                        stroke-width="1.2" />
-                                    <rect x="9" y="1" width="26" height="14" rx="3" fill="#0a0a0a" stroke="#a855f7"
-                                        stroke-width="0.8" />
-                                    <rect x="4" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#a855f7"
-                                        stroke-width="1.2" />
-                                    <rect x="30" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#a855f7"
-                                        stroke-width="1.2" />
-                                    <rect x="5" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="30" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="12" y="20" width="20" height="3" rx="1" fill="#0a0a0a" stroke="#a855f7"
-                                        stroke-width="0.5" />
-                                    <rect x="18" y="28" width="8" height="4" rx="1" fill="#ff2200" opacity="0.85" />
-                                    <line x1="22" y1="4" x2="22" y2="15" stroke="#a855f7" stroke-width="0.6"
-                                        opacity="0.4" />
-                                </svg>
-                            </div>
-                            <div class="hw-sign-card">
-                                <span class="hw-sign-ep" style="color:#a855f7;border-color:#a855f7">EP 05</span>
-                                <div class="hw-sign-title">Interior &amp;<br>Features Check</div>
-                                <svg class="hw-sign-play" viewBox="0 0 24 24" width="22">
-                                    <circle cx="12" cy="12" r="11" stroke="#a855f7" stroke-width="1.5"
-                                        fill="rgba(168,85,247,0.12)" />
-                                    <path fill="#a855f7" d="M10 8l7 4-7 4z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tut-card" data-reveal data-video="https://youtube.com/shorts/US9VGPjDUts">
-                        <div class="tut-card-highway" style="--sky1:#0d1a0a;--sky2:#1a2e16;--accent-clr:#22c55e">
-                            <div class="hw-stars"></div>
-                            <div class="hw-road-card">
-                                <div class="hw-dash-card"></div>
-                            </div>
-                            <div class="hw-car-card">
-                                <svg viewBox="0 0 44 34" fill="none">
-                                    <rect x="4" y="4" width="36" height="24" rx="5" fill="#111" stroke="#22c55e"
-                                        stroke-width="1.2" />
-                                    <rect x="9" y="1" width="26" height="14" rx="3" fill="#0a0a0a" stroke="#22c55e"
-                                        stroke-width="0.8" />
-                                    <rect x="4" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#22c55e"
-                                        stroke-width="1.2" />
-                                    <rect x="30" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#22c55e"
-                                        stroke-width="1.2" />
-                                    <rect x="5" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="30" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="12" y="20" width="20" height="3" rx="1" fill="#0a0a0a" stroke="#22c55e"
-                                        stroke-width="0.5" />
-                                    <rect x="18" y="28" width="8" height="4" rx="1" fill="#ff2200" opacity="0.85" />
-                                    <line x1="22" y1="4" x2="22" y2="15" stroke="#22c55e" stroke-width="0.6"
-                                        opacity="0.4" />
-                                </svg>
-                            </div>
-                            <div class="hw-sign-card">
-                                <span class="hw-sign-ep" style="color:#22c55e;border-color:#22c55e">EP 06</span>
-                                <div class="hw-sign-title">Paint<br>Thickness Test</div>
-                                <svg class="hw-sign-play" viewBox="0 0 24 24" width="22">
-                                    <circle cx="12" cy="12" r="11" stroke="#22c55e" stroke-width="1.5"
-                                        fill="rgba(34,197,94,0.12)" />
-                                    <path fill="#22c55e" d="M10 8l7 4-7 4z" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tut-card" data-reveal data-video="https://youtube.com/shorts/66A49L_ypgw">
-                        <div class="tut-card-highway" style="--sky1:#1a1a0a;--sky2:#2e2d16;--accent-clr:#eab308">
-                            <div class="hw-stars"></div>
-                            <div class="hw-road-card">
-                                <div class="hw-dash-card"></div>
-                            </div>
-                            <div class="hw-car-card">
-                                <svg viewBox="0 0 44 34" fill="none">
-                                    <rect x="4" y="4" width="36" height="24" rx="5" fill="#111" stroke="#eab308"
-                                        stroke-width="1.2" />
-                                    <rect x="9" y="1" width="26" height="14" rx="3" fill="#0a0a0a" stroke="#eab308"
-                                        stroke-width="0.8" />
-                                    <rect x="4" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#eab308"
-                                        stroke-width="1.2" />
-                                    <rect x="30" y="24" width="10" height="10" rx="3" fill="#1a1a1a" stroke="#eab308"
-                                        stroke-width="1.2" />
-                                    <rect x="5" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="30" y="6" width="9" height="6" rx="1.5" fill="#ffee00" opacity="0.95" />
-                                    <rect x="12" y="20" width="20" height="3" rx="1" fill="#0a0a0a" stroke="#eab308"
-                                        stroke-width="0.5" />
-                                    <rect x="18" y="28" width="8" height="4" rx="1" fill="#ff2200" opacity="0.85" />
-                                    <line x1="22" y1="4" x2="22" y2="15" stroke="#eab308" stroke-width="0.6"
-                                        opacity="0.4" />
-                                </svg>
-                            </div>
-                            <div class="hw-sign-card">
-                                <span class="hw-sign-ep" style="color:#eab308;border-color:#eab308">EP 07</span>
-                                <div class="hw-sign-title">Brake &amp;<br>Suspension Audit</div>
-                                <svg class="hw-sign-play" viewBox="0 0 24 24" width="22">
-                                    <circle cx="12" cy="12" r="11" stroke="#eab308" stroke-width="1.5"
-                                        fill="rgba(234,179,8,0.12)" />
-                                    <path fill="#eab308" d="M10 8l7 4-7 4z" />
-                                </svg>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">5★</div>
+                                <div style="color: #94A3B8;">Rating</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- SERVICES SECTION -->
-        <section id="services" class="services-section section-padded">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">WHAT WE DO</span>
-                    <h2 class="section-title">OUR COMPREHENSIVE<br><span class="accent">PDI CHECKLIST</span></h2>
-                </div>
-                <div class="services-grid">
-                    <div class="service-card glass-card" data-reveal>
-                        <div class="card-glow"></div>
-                        <div class="service-icon">
-                            <svg viewBox="0 0 48 48" fill="none">
-                                <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2" />
-                                <path d="M16 24l5 5 11-11" stroke="currentColor" stroke-width="2.5"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </div>
-                        <h3>300+ Point Inspection</h3>
-                        <p>Comprehensive audit of body panels, paint depth, frame integrity and every visible component.
-                        </p>
-                        <div class="card-line"></div>
-                    </div>
-                    <div class="service-card glass-card" data-reveal>
-                        <div class="card-glow"></div>
-                        <div class="service-icon">
-                            <svg viewBox="0 0 48 48" fill="none">
-                                <path d="M8 14h32M8 24h32M8 34h20" stroke="currentColor" stroke-width="2.5"
-                                    stroke-linecap="round" />
-                            </svg>
-                        </div>
-                        <h3>Engine &amp; Transmission</h3>
-                        <p>Deep mechanical scan to detect hidden leaks, abnormal wear, or transmission irregularities.
-                        </p>
-                        <div class="card-line"></div>
-                    </div>
-                    <div class="service-card glass-card" data-reveal>
-                        <div class="card-glow"></div>
-                        <div class="service-icon">
-                            <svg viewBox="0 0 48 48" fill="none">
-                                <rect x="8" y="12" width="32" height="24" rx="4" stroke="currentColor"
-                                    stroke-width="2" />
-                                <path d="M16 20h16M16 28h8" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" />
-                            </svg>
-                        </div>
-                        <h3>Full OBD Diagnostic</h3>
-                        <p>Professional scanner tools to check all electronic control units and stored fault codes.</p>
-                        <div class="card-line"></div>
-                    </div>
-                    <div class="service-card glass-card" data-reveal>
-                        <div class="card-glow"></div>
-                        <div class="service-icon">
-                            <svg viewBox="0 0 48 48" fill="none">
-                                <path d="M12 8h24l4 8-4 8H12l-4-8 4-8z" stroke="currentColor" stroke-width="2" />
-                                <path d="M24 24v16M18 40h12" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" />
-                            </svg>
-                        </div>
-                        <h3>Photo/PDF Report</h3>
-                        <p>Detailed digital report with high-res photographic evidence delivered same-day.</p>
-                        <div class="card-line"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-
-        <!-- PRICING SECTION -->
-        <section id="pricing" class="pricing-section section-padded">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">TRANSPARENT</span>
-                    <h2 class="section-title">SIMPLE &amp; HONEST<br><span class="accent">PRICING</span></h2>
-                </div>
-                <div class="pricing-grid">
-                    <div class="pricing-card glass-card" data-reveal>
-                        <div class="pricing-tier">HATCHBACK</div>
-                        <div class="pricing-vehicle">Small Hatchback</div>
-                        <div class="pricing-amount">
-                            <span class="currency">₹</span>1,499
-                        </div>
-                        <ul class="pricing-features">
-                            <li><span class="check">✓</span> 150+ Point Inspection</li>
-                            <li><span class="check">✓</span> Engine &amp; Body Check</li>
-                            <li><span class="check">✓</span> Interior/Exterior Review</li>
-                            <li><span class="check">✓</span> Digital Report</li>
-                        </ul>
-                        <a href="https://wa.me/917068817772" class="btn-car btn-car-ghost full-width"
-                            data-tier="Hatchback">
-                            <span class="btn-car-body">
-                                <span class="btn-car-left-curve"></span>
-                                <span class="btn-car-text">SELECT</span>
-                                <span class="btn-car-right-curve"></span>
-                            </span>
-                        </a>
-                    </div>
-
-                    <div class="pricing-card glass-card" data-reveal>
-                        <div class="pricing-tier">SEDAN</div>
-                        <div class="pricing-vehicle">Sedan</div>
-                        <div class="pricing-amount">
-                            <span class="currency">₹</span>2,000
-                        </div>
-                        <ul class="pricing-features">
-                            <li><span class="check">✓</span> 300+ Point Inspection</li>
-                            <li><span class="check">✓</span> Full OBD Diagnostic</li>
-                            <li><span class="check">✓</span> Test Drive &amp; Brake Audit</li>
-                            <li><span class="check">✓</span> Underbody Check</li>
-                            <li><span class="check">✓</span> Priority Report Delivery</li>
-                        </ul>
-                        <a href="https://wa.me/917068817772" class="btn-car btn-car-ghost full-width" data-tier="Sedan">
-                            <span class="btn-car-body">
-                                <span class="btn-car-left-curve"></span>
-                                <span class="btn-car-text">SELECT</span>
-                                <span class="btn-car-right-curve"></span>
-                            </span>
-                        </a>
-                    </div>
-
-                    <div class="pricing-card glass-card" data-reveal>
-                        <div class="pricing-tier">SUV</div>
-                        <div class="pricing-vehicle">SUV</div>
-                        <div class="pricing-amount">
-                            <span class="currency">₹</span>2,500
-                        </div>
-                        <ul class="pricing-features">
-                            <li><span class="check">✓</span> 400+ Point Inspection</li>
-                            <li><span class="check">✓</span> Deep OBD Scan</li>
-                            <li><span class="check">✓</span> Air Suspension Audit</li>
-                            <li><span class="check">✓</span> Priority Support</li>
-                            <li><span class="check">✓</span> Video Report Included</li>
-                        </ul>
-                        <a href="https://wa.me/917068817772" class="btn-car btn-car-ghost full-width"
-                            data-tier="SUV">
-                            <span class="btn-car-body">
-                                <span class="btn-car-left-curve"></span>
-                                <span class="btn-car-text">SELECT</span>
-                                <span class="btn-car-right-curve"></span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ABOUT / TRUST SECTION -->
-        <section id="about" class="about-section section-padded">
-            <div class="container">
-                <div class="about-grid">
-                    <div class="about-text" data-reveal>
-                        <span class="section-label">WHY US</span>
-                        <h2 class="section-title">TRUSTED BY<br><span class="accent">CAR BUYERS</span></h2>
-                        <p>Wheelers PDI brings certified automotive expertise directly to your showroom. Our engineers
-                            inspect your vehicle before you pay — so you buy with absolute confidence.</p>
-                        <div class="trust-list">
-                            <div class="trust-item">
-                                <div class="trust-dot"></div>Manufacturer-certified engineers
-                            </div>
-                            <div class="trust-item">
-                                <div class="trust-dot"></div>Same-day photographic report
-                            </div>
-                            <div class="trust-item">
-                                <div class="trust-dot"></div>Pan-Kanpur &amp; Lucknow coverage
-                            </div>
-                            <div class="trust-item">
-                                <div class="trust-dot"></div>No affiliation with dealers
-                            </div>
-                        </div>
-                        <a href="https://wa.me/917068817772" class="btn-car btn-large">
-                            <span class="btn-car-body">
-                                <span class="btn-car-left-curve"></span>
-                                <span class="btn-car-text">TALK TO AN EXPERT</span>
-                                <span class="btn-car-right-curve"></span>
-                            </span>
-                        </a>
-                    </div>
-                    <div class="about-visual" data-reveal>
-                        <div class="about-card glass-card">
-                            <div class="about-number accent">5★</div>
-                            <div class="about-number-label">Customer Rating</div>
-                        </div>
-                        <div class="about-card glass-card">
-                            <div class="about-number accent">2h</div>
-                            <div class="about-number-label">Average Duration</div>
-                        </div>
-                        <div class="about-card glass-card">
-                            <div class="about-number accent">0</div>
-                            <div class="about-number-label">Dealer Bias</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="footer">
-            <div class="footer-glow"></div>
-            <div class="container">
-                <div class="footer-grid">
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
                     <div>
-                        <div class="footer-logo">WHEELERS<span>PDI</span></div>
-                        <p class="footer-tagline">Your trust. Our precision.</p>
+                        <div class="footer-logo">
+                            <img src="wheelers logo.png" alt="Wheelers PDI Logo">
+                        </div>
+                        <p class="footer-text">Expert car inspection services at your doorstep. Helping you buy with confidence since 2021.</p>
                     </div>
-                    <div class="footer-contact">
-                        <p>Operating in <strong>Kanpur &amp; Lucknow</strong></p>
-                        <a href="https://wa.me/917068817772" class="footer-phone">+91 70688 17772</a>
-                    </div>
-                    <div class="footer-social">
-                        <a href="https://wa.me/917068817772" class="social-btn" aria-label="WhatsApp">
-                            <svg viewBox="0 0 24 24" width="20" height="20">
-                                <path fill="currentColor"
-                                    d="M12.031 6.172c-2.32 0-4.518.992-6.02 2.723-1.503 1.73-2.33 4.093-2.33 6.653 0 2.56.827 4.922 2.33 6.653 1.502 1.731 3.7 2.724 6.02 2.724 2.322 0 4.52-.993 6.02-2.724 1.504-1.731 2.33-4.093 2.33-6.653 0-2.56-.826-4.923-2.33-6.653-1.5-1.731-3.698-2.723-6.02-2.723zm0 16.375c-1.895 0-3.684-.792-4.912-2.176-1.229-1.383-1.9-3.32-1.9-5.3 0-1.98.671-3.916 1.9-5.3 1.228-1.384 3.017-2.177 4.912-2.177 1.894 0 3.683.793 4.912 2.177 1.227 1.384 1.899 3.32 1.899 5.3 0 1.98-.672 3.917-1.9 5.3-1.228 1.384-3.018 2.176-4.911 2.176zm3.32-9.676c-.165-.083-.974-.482-1.125-.537-.152-.055-.262-.083-.373.083-.11.165-.427.537-.524.648-.096.11-.193.125-.358.041-.165-.082-.696-.256-1.326-.819-.49-.437-.82-.977-.916-1.142-.097-.165-.01-.254.073-.336.075-.075.165-.193.248-.29.083-.097.11-.165.165-.276.055-.11.028-.207-.014-.29-.04-.083-.373-.9-.512-1.23-.135-.327-.272-.283-.373-.288-.096-.005-.207-.005-.318-.005-.11 0-.29.041-.442.207-.152.165-.58.566-.58 1.38 0 .815.594 1.603.676 1.713.083.11 1.168 1.783 2.828 2.5.395.17.702.272.943.348.397.127.759.109 1.044.066.319-.047.974-.398 1.11-.783.138-.386.138-.717.097-.784-.041-.068-.152-.11-.317-.193z" />
-                            </svg>
-                        </a>
-                    </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#videos">Videos</a></li>
+                    </ul>
                 </div>
-                <div class="footer-bottom">
-                    <span>&copy; 2026 Wheelers PDI. All rights reserved.</span>
-                    <span class="footer-craft">Crafted with <span class="heart-pulse">❤️</span> by <a
-                            href="https://cachebugs.site" target="_blank" class="cb-link">CacheBugs</a></span>
+                <div class="footer-links">
+                    <h4>Locations</h4>
+                    <ul>
+                        <li><a href="#">Kanpur</a></li>
+                        <li><a href="#">Lucknow</a></li>
+                        <li><a href="#">Unnao</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="https://wa.me/917068817772"><i class="fa-brands fa-whatsapp"></i> +91 70688 17772</a></li>
+                    </ul>
                 </div>
             </div>
-        </footer>
-    </main>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wheelers PDI. All rights reserved.</p>
+                <p>Crafted by <a href="https://cachebugs.site" target="_blank" style="color: var(--primary); text-decoration: none;">CacheBugs</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <iframe id="modal-iframe" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        </div>
+    </div>
 
     <!-- WhatsApp Float -->
     <a href="https://wa.me/917068817772" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" width="28" height="28">
-            <path fill="currentColor"
-                d="M12.031 6.172c-2.32 0-4.518.992-6.02 2.723-1.503 1.73-2.33 4.093-2.33 6.653 0 2.56.827 4.922 2.33 6.653 1.502 1.731 3.7 2.724 6.02 2.724 2.322 0 4.52-.993 6.02-2.724 1.504-1.731 2.33-4.093 2.33-6.653 0-2.56-.826-4.923-2.33-6.653-1.5-1.731-3.698-2.723-6.02-2.723zm0 16.375c-1.895 0-3.684-.792-4.912-2.176-1.229-1.383-1.9-3.32-1.9-5.3 0-1.98.671-3.916 1.9-5.3 1.228-1.384 3.017-2.177 4.912-2.177 1.894 0 3.683.793 4.912 2.177 1.227 1.384 1.899 3.32 1.899 5.3 0 1.98-.672 3.917-1.9 5.3-1.228 1.384-3.018 2.176-4.911 2.176zm3.32-9.676c-.165-.083-.974-.482-1.125-.537-.152-.055-.262-.083-.373.083-.11.165-.427.537-.524.648-.096.11-.193.125-.358.041-.165-.082-.696-.256-1.326-.819-.49-.437-.82-.977-.916-1.142-.097-.165-.01-.254.073-.336.075-.075.165-.193.248-.29.083-.097.11-.165.165-.276.055-.11.028-.207-.014-.29-.04-.083-.373-.9-.512-1.23-.135-.327-.272-.283-.373-.288-.096-.005-.207-.005-.318-.005-.11 0-.29.041-.442.207-.152.165-.58.566-.58 1.38 0 .815.594 1.603.676 1.713.083.11 1.168 1.783 2.828 2.5.395.17.702.272.943.348.397.127.759.109 1.044.066.319-.047.974-.398 1.11-.783.138-.386.138-.717.097-.784-.041-.068-.152-.11-.317-.193z" />
-        </svg>
-        <div class="wa-ping"></div>
+        <i class="fab fa-whatsapp"></i>
     </a>
 
-
-    <!-- Video Modal (hidden, activated by JS) -->
-    <div id="video-modal" class="modal" role="dialog" aria-modal="true" aria-label="Video Player">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
-            <div class="video-container">
-                <video id="modal-video" controls playsinline webkit-playsinline x5-playsinline preload="metadata" style="display: none;"></video>
-                <iframe id="modal-iframe" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="display: none; width: 100%; height: 100%; border: none;"></iframe>
-            </div>
-        </div>
-    </div>
-
-
-    <script type="module" src="main.js?v=2.1"></script>
+    <script type="module" src="main.js"></script>
 </body>
-
 </html>
