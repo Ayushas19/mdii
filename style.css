@@ -278,6 +278,7 @@ h1, h2, h3, h4 {
 
 .hero-image-wrap img {
     width: 100%;
+    height: auto;
     display: block;
     transition: transform 0.5s ease;
 }
@@ -552,6 +553,9 @@ h1, h2, h3, h4 {
 
 /* --- Responsive --- */
 @media (max-width: 992px) {
+    .hero {
+        padding: 120px 0 60px;
+    }
     .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
@@ -562,12 +566,21 @@ h1, h2, h3, h4 {
     .hero-btns {
         justify-content: center;
     }
+    .hero-visual {
+        margin-top: 40px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
     .footer-grid {
         grid-template-columns: 1fr 1fr;
     }
 }
 
 @media (max-width: 768px) {
+    .hero {
+        padding: 100px 0 40px;
+    }
     .nav-links {
         display: none;
     }
@@ -576,6 +589,11 @@ h1, h2, h3, h4 {
     }
     .pricing-card.popular {
         transform: none;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
     }
 }
 
