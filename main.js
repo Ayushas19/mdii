@@ -127,18 +127,24 @@ function initVideoModal() {
         card.addEventListener('click', () => {
             const videoUrl = card.getAttribute('data-video');
             if (videoUrl) {
-                let embedUrl = videoUrl;
-                if (videoUrl.includes('youtube.com/shorts/')) {
-                    embedUrl = videoUrl.replace('youtube.com/shorts/', 'youtube.com/embed/');
-                } else if (videoUrl.includes('watch?v=')) {
-                    embedUrl = videoUrl.replace('watch?v=', 'embed/');
+                // Extract Video ID
+                let videoId = '';
+                if (videoUrl.includes('shorts/')) {
+                    videoId = videoUrl.split('shorts/')[1].split('?')[0];
+                } else if (videoUrl.includes('v=')) {
+                    videoId = videoUrl.split('v=')[1].split('&')[0];
+                } else if (videoUrl.includes('youtu.be/')) {
+                    videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
                 }
-                
-                embedUrl += (embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
-                
-                iframe.src = embedUrl;
-                modal.classList.add('open');
-                document.body.style.overflow = 'hidden';
+
+                if (videoId) {
+                    const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+                    iframe.src = embedUrl;
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    console.error('Could not parse YouTube ID from:', videoUrl);
+                }
             }
         });
     });
