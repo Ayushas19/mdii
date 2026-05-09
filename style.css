@@ -208,8 +208,33 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 992px) {
-    .phone-link {
+    .phone-link span {
         display: none;
+    }
+    .header-contact {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        height: 100px;
+    }
+    .logo img {
+        height: 60px;
+    }
+    .phone-link {
+        font-size: 0.8rem;
+    }
+    .phone-link span {
+        display: inline; /* Show the number on small screens as requested */
+    }
+    .header-contact {
+        gap: 8px;
+    }
+    .btn-primary {
+        padding: 8px 16px;
+        font-size: 0.85rem;
     }
 }
 
@@ -414,8 +439,10 @@ h1, h2, h3, h4 {
 /* --- Video Section --- */
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
+    justify-content: center;
+    justify-items: center;
 }
 
 .video-card {
